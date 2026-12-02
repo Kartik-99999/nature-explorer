@@ -405,13 +405,19 @@ def create_app(
 
     async def serve_static_or_index(request: Request):
         rel = request.path_params.get("path", "").lstrip("/")
+        resolved_root = assets_root.resolve()
         if rel:
             candidate = (assets_root / rel).resolve()
-            # Path traversal protection: ensure target stays inside assets_root
-            if str(candidate).startswith(str(assets_root.resolve())) and candidate.is_file():
+            # Strict path traversal protection immune to sibling-prefix directories
+            if candidate.is_relative_to(resolved_root) and candidate.is_file():
+                if rel.startswith("assets/"):
+                    return FileResponse(
+                        candidate,
+                        headers={"Cache-Control": "public, max-age=31536000, immutable"},
+                    )
                 return FileResponse(candidate)
             return _error_response(404, "ASSET_NOT_FOUND", f"Static asset not found: /{rel}")
-        index_file = assets_root / "index.html"
+        index_file = resolved_root / "index.html"
         if not index_file.exists():
             return _error_response(
                 503,

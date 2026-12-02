@@ -4,19 +4,17 @@ Nature Explorer is a nearby nature discovery platform designed to help users dis
 
 ---
 
-## Current Status: Release Candidate 1 (v0.2.0-rc1)
+## Current Status: Standalone Cartographic Atlas & WebGL 3D Relief Stage
 
-- **Automated Test Suite:** **267 passing tests** across 27 test modules (0 failures, 100% offline).
-- **Core Discovery Engine:** Headless search engine, terrain predicate registry (AND/OR), resilient Overpass client with exponential backoff on transient errors, Place/SearchResult normalization, Haversine geodesic distance, and conservative deduplication.
-- **NATURE-FAST Search Architecture:** Shared 30-second wall-clock deadline (`SEARCH_DEADLINE_SECONDS=30`), deterministic cost-based query planner, request budget cap (5 max upstream calls), thread-safe circuit breaker (`CLOSED`/`OPEN`/`HALF_OPEN`), and two-tier L1/L2 LRU caching.
-- **Candidate Completeness Funnel:** Bounding-box minimum-distance lower bound rescue for extended rivers and lakes, freshwater spring registration, untyped natural-water normalization, and strict 7-stage conservation accounting.
+- **Automated Test Suite:** **337 passing Python tests** (`pytest tests/`) plus **9 TypeScript/Vitest unit tests** (`frontend/tests/atlas.test.ts`, 0 failures, 100% offline).
+- **Standalone Spatial Web Platform (`web/` & `frontend/`):** Starlette ASGI API serving a zero-CDN TypeScript, Leaflet, **lazy-loaded Three.js WebGL2 (`3D Relief`)**, and Pretext Field Atlas (compiled to `web/static/`) with **2D Atlas ↔ 3D Relief** switching, GLSL hillshaded contour terrain, single-pointer/keyboard camera controls, and atomic Day Paper / Night Slate themes.
+- **Core Discovery & Regional Hybrid Routing:** Headless search engine, terrain predicate registry, **NATURE-FAST** 30s budget / 5-call request cap / circuit breaker / L1+L2 caching, and opt-in **Hybrid Offline SQLite Routing** (`services/hybrid_search.py` over `data/osm/indexed/kalka_morni_nature.db`) with strict 4-way coverage distinction (`FULL_COVERAGE`, `PARTIAL_COVERAGE`, `OUT_OF_COVERAGE`, `LOCAL_INDEX_UNAVAILABLE`).
+- **Topographic & Hydrological Engineering:** Verified/converted OSM elevation parser (`services/terrain_elevation.py`) distinguishing mapped `ele` measurements from ordinal local elevation rank (`Local Elevation Rank`), mandatory mountain hazard advisories, candidate-completeness 7-invariant funnel accounting, shared pre-ranking eligibility quarantine, and isolated hydrology topology research prototype (`research/hydrology_prototype.py`).
 - **Dual Ranking Modes:** User-selectable ranking modes in UI:
   - **Closest First (Default):** Legacy distance-only ascending sorting among eligible candidates.
   - **Recommended (Opt-in):** Evidence-aware multi-factor relevance ranking balancing proximity decay, natural prominence, classification certainty, and access verification.
-- **Shared Mandatory Eligibility Gating:** Unified safety and access policy applied **before** ranking-mode ordering. Confirmed active quarries, industrial wastewater sites, private estates, and artificial utility ditches are strictly quarantined in both modes. Natural features with unverified access remain discoverable with honest cautionary notices.
-- **Safe On-Demand Geometry Resolution:** User-triggered single-element geometry probe for resolving boundary-uncertain features, guarded by circuit breaker state, concurrency locks, 5s query timeouts, 1MB response limits, and relation complexity guards (>25km span declined).
-- **Presentation Diversity:** Capped-affinity re-ranking to prevent repetitive segments of long rivers or large forests from crowding out distinct biomes, while keeping deferred candidates inspectable in a dedicated expander.
-- **Interactive Streamlit Web Interface (`app.py`):** Responsive geocoding, interactive Folium map visualization, rich feature cards with access evidence badges, candidate completeness diagnostics, and transparent uncertainty expanders.
+- **Safe On-Demand Geometry Resolution:** User-triggered single-element geometry probe (`POST /api/geometry/resolve`) guarded by circuit breaker state, concurrency locks, 5s query timeouts, 1MB response limits, and relation complexity guards (>25km span declined).
+- **Presentation Diversity & 503 Recovery:** Capped-affinity re-ranking preventing long rivers/forests from monopolizing top slots while keeping deferred candidates inspectable, plus context-aware HTTP `503` recovery actions (`Use Regional Offline SQLite` inside local bounds / `Explore Chandigarh Offline` outside bounds).
 
 ---
 
@@ -50,7 +48,7 @@ All configurations default to safe, production-tested values if `.env` is omitte
 
 ### 3. Start the Cartographic Web Atlas (Standalone — No Streamlit)
 
-The primary web interface runs as a self-contained Starlette ASGI API serving a custom TypeScript + Leaflet + Pretext cartographic workbench (all fonts and map assets bundled offline in `web/static/`):
+The primary web interface runs as a self-contained Starlette ASGI API serving a custom TypeScript + Leaflet + **lazy-loaded Three.js WebGL2 (`3D Relief`)** + Pretext cartographic workbench (all fonts and map assets bundled offline in `web/static/`):
 
 ```bash
 .venv/bin/python3 -m web
@@ -58,12 +56,12 @@ The primary web interface runs as a self-contained Starlette ASGI API serving a 
 
 (`.venv/bin/python3 -m web.api` and `.venv/bin/uvicorn web.api:app --host 127.0.0.1 --port 8000` are also supported.)
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser and switch between **2D Atlas** and **3D Relief** in the top-right viewport control.
 
-To rebuild frontend assets after editing `frontend/`:
+To typecheck, test, and rebuild frontend assets after editing `frontend/`:
 
 ```bash
-cd frontend && npm install && npm run build
+cd frontend && npm install && npm run typecheck && npm test && npm run build
 ```
 
 *(For legacy v0.2.0-rc1 compatibility, `streamlit run app.py` remains intact on port 8501.)*
@@ -145,7 +143,11 @@ All settings are configured via environment variables or `.env`:
 | `DEFAULT_RANKING_MODE` | `closest` | Default mode: `closest` (distance-only) or `recommended` (multi-factor) |
 | `ENABLE_RELEVANCE_RANKING` | `false` | Global feature flag for multi-factor relevance ranking |
 | `ENABLE_PRESENTATION_DIVERSITY` | `false` | Capped-affinity re-ranking to prevent repetitive segments |
+| `ENABLE_HYBRID_SEARCH_ROUTING` | `false` | Routes verified in-coverage coordinates to `data/osm/indexed/kalka_morni_nature.db` |
+| `ENABLE_TOPOGRAPHIC_ELEVATION_BADGES` | `false` | Adds verified OSM elevation badges, ordinal local rank, and mountain advisories |
 | `ENABLE_GEOMETRIC_IDENTITY_RESOLUTION`| `false` | Experimental OSM way clustering (strictly disabled) |
+| `HOST` | `127.0.0.1` | Bind host for standalone ASGI server (`python3 -m web`) |
+| `PORT` | `8000` | Bind port for standalone ASGI server (`python3 -m web`) |
 
 ### 2. Relevance Scoring Parameters
 | Variable | Default | Description |
@@ -204,12 +206,14 @@ If unexpected behavior occurs in a staging or trial deployment:
    export DEFAULT_RANKING_MODE=closest
    export ENABLE_RELEVANCE_RANKING=false
    ```
-2. **Disable Presentation Diversity:**
+2. **Disable Experimental & Diversity Flags:**
    ```bash
    export ENABLE_PRESENTATION_DIVERSITY=false
+   export ENABLE_HYBRID_SEARCH_ROUTING=false
+   export ENABLE_TOPOGRAPHIC_ELEVATION_BADGES=false
    ```
 3. **Reset Cache and Restart:**
-   Restart the Streamlit process. All in-memory caches will be cleared, and searches will operate in legacy distance-sorted mode with mandatory safety gating.
+   Restart the ASGI process (`.venv/bin/python3 -m web`). All in-memory caches will be cleared, and searches will operate in legacy distance-sorted live mode with mandatory safety gating.
 
 ---
 

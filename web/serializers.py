@@ -84,17 +84,17 @@ NORTH_INDIA_PRESETS: List[Dict[str, Any]] = [
     },
 ]
 
-# Cartographic palette tokens shared between terrain registry metadata and map UI
+# Cartographic palette tokens synced with frontend/src/styles/tokens.css (WCAG AA Day Paper)
 TERRAIN_CARTO_META: Dict[str, Dict[str, Any]] = {
-    "rivers": {"color": "#0D5C8A", "fill": "#DBEAFE", "is_hydro": True, "symbol": "waves"},
-    "streams": {"color": "#167B9C", "fill": "#E0F2FE", "is_hydro": True, "symbol": "wind"},
-    "lakes": {"color": "#114B78", "fill": "#CFE8FA", "is_hydro": True, "symbol": "droplets"},
-    "ponds": {"color": "#28829E", "fill": "#E6F4F9", "is_hydro": True, "symbol": "droplet"},
-    "springs": {"color": "#0F766E", "fill": "#CCFBF1", "is_hydro": True, "symbol": "sparkles"},
-    "waterfalls": {"color": "#0369A1", "fill": "#E0F2FE", "is_hydro": True, "symbol": "arrow-down"},
-    "hills_peaks": {"color": "#8F4B1E", "fill": "#F4E5D8", "is_hydro": False, "symbol": "mountain"},
-    "forests": {"color": "#1F6B45", "fill": "#D8EBDD", "is_hydro": False, "symbol": "trees"},
-    "beaches": {"color": "#9A6B2F", "fill": "#F5ECD8", "is_hydro": False, "symbol": "umbrella"},
+    "rivers": {"color": "#0b5b85", "fill": "#dfedf6", "is_hydro": True, "symbol": "waves"},
+    "streams": {"color": "#0f6885", "fill": "#e1f2f7", "is_hydro": True, "symbol": "wind"},
+    "lakes": {"color": "#104975", "fill": "#dceaf5", "is_hydro": True, "symbol": "droplets"},
+    "ponds": {"color": "#146985", "fill": "#e3f1f5", "is_hydro": True, "symbol": "droplet"},
+    "springs": {"color": "#0e746b", "fill": "#ddf3f0", "is_hydro": True, "symbol": "sparkles"},
+    "waterfalls": {"color": "#03679e", "fill": "#dfeff9", "is_hydro": True, "symbol": "arrow-down"},
+    "hills_peaks": {"color": "#9a481b", "fill": "#f5e9df", "is_hydro": False, "symbol": "mountain"},
+    "forests": {"color": "#1b6942", "fill": "#dfeee5", "is_hydro": False, "symbol": "trees"},
+    "beaches": {"color": "#7d5320", "fill": "#f3ebdf", "is_hydro": False, "symbol": "umbrella"},
 }
 
 

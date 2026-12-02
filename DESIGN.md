@@ -6,6 +6,7 @@ colors:
   bg_surface_alt: "#E4E8DF"
   border_subtle: "#CBD3C7"
   border_strong: "#8C9C8D"
+  border_control: "#6D7D70"
   ink_primary: "#141F19"
   ink_secondary: "#3A4B42"
   ink_muted: "#57685E"
@@ -50,7 +51,7 @@ motion:
 
 **Domain World:** SwissTopo Dufour/Siegfried mountain sheets, Survey of India foothill relief plates, Felt spatial cartography, and architectural field instrumentation.
 
-**Memorable Thing:** A **Full-Viewport Spatial Atlas Stage (`100vw × 100dvh`)** painted edge-to-edge with continuous world-space NW Lambertian 3D hillshaded topography and Marching-Squares contour lines, over which a detached floating frosted-vellum Expedition Dossier, segmented Omnibox Dock, and interactive SVG Topographic Horizon Silhouette hover with calm architectural precision. Zero Streamlit dependency, zero boxed dashboard panes.
+**Memorable Thing:** A **Full-Viewport Spatial Atlas Stage (`100vw × 100dvh`)** offering seamless switching between a continuous world-space NW Lambertian **2D Atlas** and a lazy-loaded **Three.js WebGL2 `3D Relief`** canvas (`ProceduralSurfaceField` custom GLSL contours, selectable summit beacons, single-pointer orbit/zoom buttons, keyboard `Arrows`/`0`–`2` shortcuts, and `prefers-reduced-motion` support)—overlaid by a detached floating frosted-vellum Expedition Dossier, segmented Omnibox Dock, and interactive SVG Topographic Horizon Silhouette with WCAG 2.2 AA (`--border-control >= 3:1`, `44px` touch) precision. Zero Streamlit dependency, zero boxed dashboard panes.
 
 ## Typography Decisions
 

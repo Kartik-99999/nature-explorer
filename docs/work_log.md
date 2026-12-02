@@ -1154,3 +1154,22 @@
   - **Frontend checks & lint:** `npm --prefix frontend run typecheck` (`tsc --noEmit` exit `0`), `npm --prefix frontend test` (**9 passed** in `frontend/tests/atlas.test.ts`), `npm --prefix frontend run build` (`1639` modules compiled to `web/static/`: `index-DViCchpi.js` `259.43 kB`, `index-DH_td-LU.css` `115.66 kB`, lazy `terrain3d-Dhzmecfm.js` `644.63 kB`), `/Users/kartikbhardwaj/.claude/skills/gstack/bin/gstack-design-lint frontend/src/styles/atlas.css` $\to$ `LINT_SUMMARY: blocks=0 ask=0 waived=0 polish=0`.
   - **Headless Chromium WebGL2 verification (`verify_3d_webgl.mjs` with SwiftShader):** `hasCanvas: true`, `fallback: false`, `canvasSize: "1440x900"`, Day Paper & Night Slate views verified, narrow-desktop (`1100x800`) `.terrain3d-disclosure` vs `#elevation-dock` `overlaps: false` (`discRight: 672 < dockLeft: 684`), keyboard `'2'` preset HUD `aria-pressed="true"` sync, `'Escape'` closes `#controls-drawer`, mobile `390x844` (`scrollW: 390`) and `320x640` (`scrollW: 320`), `consoleErrors: []`, `pageErrors: []`.
   - **Python suite, defaults & integrity:** `.venv/bin/python3 -m compileall -q` exited `0`; `.venv/bin/pytest tests/ -W default -q` $\to$ **337 passed in 8.51s**; `config/settings.py` conservative defaults unchanged (`DEFAULT_RANKING_MODE= closest`, experimental flags `False`); `ZERO_USER_PATHS_IN_SOURCE`; `dist/nature_explorer-0.2.0-rc1.tar.gz` SHA-256 unchanged (`7079183514e9bb2a266c4c247100c48667a60b55468a6bed17dd6564c0442823`).
+
+
+---
+
+## Iteration 32 — Repository Hardening, Dependency Parity & Private GitHub Publication
+
+- **Date / Timestamp:** 2026-12-02T23:30:49+0530
+- **Scope & Objectives:**
+  1. **Private GitHub Repository Publication (`Kartik-99999/nature-explorer`):**
+     - Audited local workspace layout (separating Nature Explorer files cleanly from unrelated `$HOME` personal directories), verified zero secrets or credentials, staged the `250`-file project tree cleanly in `/tmp`, and created & pushed the private repository `https://github.com/Kartik-99999/nature-explorer` (`main`).
+  2. **Clone Portability, Static Security & Palette Parity (`requirements.txt`, `web/api.py`, `web/serializers.py`, `tests/test_web_api.py`):**
+     - Added missing ASGI runtime dependencies (`starlette>=0.40.0`, `uvicorn>=0.30.0`) to `requirements.txt` while documenting optional `osmium>=4.0.0` and legacy Streamlit dependencies so fresh clones can run `.venv/bin/python3 -m web` immediately.
+     - Replaced `str.startswith(...)` path check in `web/api.py` (`serve_static_or_index`) with `Path.is_relative_to(...)` to prevent sibling-directory prefix traversal (`static` vs `static_secret`), and served hashed Vite `/assets/*` bundles with `Cache-Control: public, max-age=31536000, immutable` while keeping `index.html` on `Cache-Control: no-cache`.
+     - Synced `TERRAIN_CARTO_META` in `web/serializers.py` (`streams`, `lakes`, `ponds`, `springs`, `waterfalls`, `hills_peaks`, `forests`, `beaches`) with the WCAG 2.2 AA Day Paper tokens in `frontend/src/styles/tokens.css`.
+     - Extended `tests/test_web_api.py` (`test_static_frontend_served_and_traversal_blocked`) covering sibling-directory traversal blocking (`404 ASSET_NOT_FOUND`), `index.html` `no-cache`, and immutable asset cache headers.
+  3. **Documentation & Template Parity (`README.md`, `.env.example`, `DESIGN.md`):**
+     - Updated `README.md`, `.env.example`, and `DESIGN.md` to reflect the **337 Python + 9 Vitest** test baseline, lazy-loaded Three.js WebGL2 `3D Relief` mode, `ENABLE_HYBRID_SEARCH_ROUTING`, `ENABLE_TOPOGRAPHIC_ELEVATION_BADGES`, `HOST`/`PORT` settings, `--border-control`, and updated ASGI rollback procedure.
+- **Verification & Integrity:**
+  - Executed Python `compileall`, full `pytest tests/ -W default -q` (**337 passed**), `-W error::RuntimeWarning` ASGI module import check, `npm --prefix frontend run typecheck` / `test` (**9 passed**) / `gstack-design-lint`, `gstack-design-md.ts check DESIGN.md`, offline benchmarks (`benchmark_nature_fast`, `evaluate_ranking_modes`, `run_controlled_trial`), `dist/nature_explorer-0.2.0-rc1.tar.gz` SHA-256 verification, and final `git push` to `origin/main` with temporary `/tmp` staging cleanup verified.

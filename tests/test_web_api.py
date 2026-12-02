@@ -128,17 +128,42 @@ class TestWebApiMetadataAndStatic:
             assert cov["available"] is True
             assert cov["coverage_bbox"]["min_lat"] == pytest.approx(30.5)
 
-    def test_static_frontend_served_and_traversal_blocked(self):
+    def test_static_frontend_served_and_traversal_blocked(self, tmp_path: Path):
         app = create_app(overpass_client=MagicMock(spec=OverpassClient), cache=SearchCache())
         status, headers, body, _ = call_api(app, "GET", "/")
         assert status == 200
         assert "text/html" in headers.get("content-type", "")
+        assert headers.get("cache-control") == "no-cache"
         assert b"Nature Explorer" in body
 
         # Traversal protection must deny parent files
         bad_status, _, _, bad_json = call_api(app, "GET", "/../app.py")
         assert bad_status == 404
         assert bad_json["error"]["code"] == "ASSET_NOT_FOUND"
+
+        # Sibling-prefix directories (e.g. static_secret next to static) must be blocked cleanly
+        static_dir = tmp_path / "static"
+        assets_dir = static_dir / "assets"
+        assets_dir.mkdir(parents=True)
+        (static_dir / "index.html").write_text("<html>ok</html>", encoding="utf-8")
+        (assets_dir / "app-test.js").write_text("console.log('ok');", encoding="utf-8")
+        sibling_secret = tmp_path / "static_secret" / "token.txt"
+        sibling_secret.parent.mkdir(parents=True)
+        sibling_secret.write_text("secret", encoding="utf-8")
+
+        scoped_app = create_app(
+            overpass_client=MagicMock(spec=OverpassClient),
+            cache=SearchCache(),
+            static_dir=static_dir,
+        )
+        ok_status, ok_headers, ok_body, _ = call_api(scoped_app, "GET", "/assets/app-test.js")
+        assert ok_status == 200
+        assert "immutable" in ok_headers.get("cache-control", "")
+        assert ok_body == b"console.log('ok');"
+
+        sib_status, _, _, sib_json = call_api(scoped_app, "GET", "/../static_secret/token.txt")
+        assert sib_status == 404
+        assert sib_json["error"]["code"] == "ASSET_NOT_FOUND"
 
 
 class TestWebApiSearchAndHybridRouting:

@@ -1,6 +1,13 @@
-# Nature Explorer - Dependencies (Milestones 1 & 2)
+# Nature Explorer - Core & Standalone Web Platform Dependencies
 requests>=2.31.0
+starlette>=0.40.0
+uvicorn>=0.30.0
 pytest>=7.0.0
+
+# Legacy v0.2.0-rc1 UI dependencies (optional when using standalone `python -m web`)
 streamlit>=1.30.0
 folium>=0.15.0
 streamlit-folium>=0.18.0
+
+# Optional regional PBF rebuild (`scripts/ingest_regional_pbf.py`):
+# osmium>=4.0.0
