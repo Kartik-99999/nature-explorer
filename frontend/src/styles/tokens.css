@@ -1,0 +1,220 @@
+:root {
+  color-scheme: light;
+
+  /* Surface & Paper Hierarchy (Vellum Editorial Light) */
+  --bg-canvas: #eaece6;
+  --bg-surface: #fafbf8;
+  --bg-surface-alt: #e4e8df;
+  --bg-surface-tint: #eef2ea;
+  --bg-map-offline: #e7ebe3;
+
+  /* Borders & Rules */
+  --border-subtle: #cbd3c7;
+  --border-strong: #8c9c8d;
+  --border-control: #6d7d70;
+
+  /* Ink & Hierarchy */
+  --ink-primary: #141f19;
+  --ink-secondary: #3a4b42;
+  --ink-muted: #57685e;
+  --ink-on-accent: #f4f8f5;
+
+  /* Domain Accents (Deep Alpine Pine, Glacial Slate, Copper Ochre) */
+  --accent-primary: #145343;
+  --accent-primary-hover: #0c3b2f;
+  --accent-primary-tint: #dfede7;
+  --accent-hydro: #0b5b85;
+  --accent-hydro-tint: #e1eff7;
+  --accent-topo: #9a481b;
+  --accent-topo-tint: #f5ebe2;
+
+  /* Semantic Safety & Access Coding (Never color-only; paired with text & icon) */
+  --status-public: #186c3b;
+  --status-public-tint: #e3f2e8;
+  --status-permissive: #965810;
+  --status-permissive-tint: #f8eedf;
+  --status-restricted: #a82e24;
+  --status-restricted-tint: #fae6e4;
+  --status-unknown: #4b5953;
+  --status-unknown-tint: #eaeceb;
+
+  /* Advisory & Ridge Profile Surfaces */
+  --advisory-bg: #f8f0e4;
+  --advisory-border: #d9b589;
+  --advisory-ink: #6a3711;
+  --ridge-fill-top: rgba(154, 72, 27, 0.34);
+  --ridge-fill-bottom: rgba(154, 72, 27, 0.03);
+  --ridge-stroke: #9a481b;
+  --ridge-datum: #8c9c8d;
+  --ridge-grid: rgba(87, 104, 94, 0.20);
+
+  /* Floating Architectural Instrument Surfaces & Depth */
+  --focus-ring: #0b5b85;
+  --selection-bg: #c9dfd6;
+  --glass-surface: rgba(250, 251, 248, 0.88);
+  --glass-surface-strong: rgba(250, 251, 248, 0.94);
+  --glass-border: rgba(140, 156, 141, 0.42);
+  --sheet-surface: rgba(250, 251, 248, 0.92);
+  --shadow-subtle: rgba(16, 26, 20, 0.07);
+  --shadow-panel: rgba(16, 26, 20, 0.14);
+  --shadow-hud: 0 8px 28px rgba(16, 26, 20, 0.12), 0 1px 3px rgba(16, 26, 20, 0.06);
+  --shadow-sheet: 0 18px 48px rgba(16, 26, 20, 0.14), 0 2px 8px rgba(16, 26, 20, 0.07);
+  --shadow-pin: 0 3px 8px rgba(16, 26, 20, 0.28);
+  --pulse-ring-color: rgba(168, 46, 36, 0.34);
+
+  /* Terrain Cartographic Encodings & Medallion Tints */
+  --terrain-rivers: #0b5b85;
+  --terrain-rivers-tint: #dfedf6;
+  --terrain-streams: #0f6885;
+  --terrain-streams-tint: #e1f2f7;
+  --terrain-lakes: #104975;
+  --terrain-lakes-tint: #dceaf5;
+  --terrain-ponds: #146985;
+  --terrain-ponds-tint: #e3f1f5;
+  --terrain-springs: #0e746b;
+  --terrain-springs-tint: #ddf3f0;
+  --terrain-waterfalls: #03679e;
+  --terrain-waterfalls-tint: #dfeff9;
+  --terrain-peaks: #9a481b;
+  --terrain-peaks-tint: #f5e9df;
+  --terrain-forests: #1b6942;
+  --terrain-forests-tint: #dfeee5;
+  --terrain-beaches: #7d5320;
+  --terrain-beaches-tint: #f3ebdf;
+
+  /* 3D Lambertian Hypsometric Relief Palette (Day Paper) */
+  --relief-paper: #eaece4;
+  --relief-valley: #dce4d5;
+  --relief-foothill: #cbd8c4;
+  --relief-upland: #d8d3c2;
+  --relief-ridge: #eae3d3;
+  --relief-contour-minor: rgba(112, 82, 52, 0.22);
+  --relief-contour-major: rgba(94, 58, 28, 0.44);
+  --relief-grid: rgba(20, 83, 67, 0.07);
+  --relief-crosshair: rgba(20, 83, 67, 0.28);
+  --relief-hydro: rgba(11, 91, 133, 0.24);
+  --relief-coverage: #145343;
+  --relief-radius: #0b5b85;
+  --relief-origin: #a82e24;
+
+  /* Typography Roles (Strictly 3 families) */
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-body: 'Source Sans 3', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Scale & Radii (Strict 4px base scale) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-wipe: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur-ui: 220ms;
+  --dur-card: 360ms;
+  --dur-ridge: 760ms;
+}
+
+[data-theme='night'] {
+  color-scheme: dark;
+
+  --bg-canvas: #0c1310;
+  --bg-surface: #121c17;
+  --bg-surface-alt: #1a2721;
+  --bg-surface-tint: #17231d;
+  --bg-map-offline: #0c1411;
+
+  --border-subtle: #293a32;
+  --border-strong: #466052;
+  --border-control: #5e7a6b;
+
+  --ink-primary: #e5ede7;
+  --ink-secondary: #bccbc1;
+  --ink-muted: #95a89d;
+  --ink-on-accent: #091510;
+
+  --accent-primary: #54bd9c;
+  --accent-primary-hover: #6dd0b0;
+  --accent-primary-tint: #163026;
+  --accent-hydro: #5eb4e3;
+  --accent-hydro-tint: #142a37;
+  --accent-topo: #e3955a;
+  --accent-topo-tint: #2e2016;
+
+  --status-public: #5ec789;
+  --status-public-tint: #152d20;
+  --status-permissive: #e8ac5e;
+  --status-permissive-tint: #322514;
+  --status-restricted: #f08076;
+  --status-restricted-tint: #381a18;
+  --status-unknown: #a2b2ab;
+  --status-unknown-tint: #1f2824;
+
+  --advisory-bg: #291e14;
+  --advisory-border: #6e4928;
+  --advisory-ink: #edc18f;
+  --ridge-fill-top: rgba(227, 149, 90, 0.36);
+  --ridge-fill-bottom: rgba(227, 149, 90, 0.04);
+  --ridge-stroke: #e3955a;
+  --ridge-datum: #466052;
+  --ridge-grid: rgba(149, 168, 157, 0.16);
+
+  --focus-ring: #6dd0b0;
+  --selection-bg: #214639;
+  --glass-surface: rgba(18, 28, 23, 0.88);
+  --glass-surface-strong: rgba(18, 28, 23, 0.94);
+  --glass-border: rgba(70, 96, 82, 0.52);
+  --sheet-surface: rgba(18, 28, 23, 0.90);
+  --shadow-subtle: rgba(3, 8, 6, 0.30);
+  --shadow-panel: rgba(3, 8, 6, 0.52);
+  --shadow-hud: 0 8px 28px rgba(3, 8, 6, 0.44), 0 1px 3px rgba(3, 8, 6, 0.30);
+  --shadow-sheet: 0 20px 52px rgba(2, 6, 4, 0.54), 0 2px 8px rgba(2, 6, 4, 0.34);
+  --shadow-pin: 0 3px 10px rgba(2, 6, 4, 0.58);
+  --pulse-ring-color: rgba(240, 128, 118, 0.42);
+
+  --terrain-rivers: #5eb4e3;
+  --terrain-rivers-tint: #142a37;
+  --terrain-streams: #4ec4e0;
+  --terrain-streams-tint: #132b32;
+  --terrain-lakes: #6bb9ea;
+  --terrain-lakes-tint: #152839;
+  --terrain-ponds: #68c5db;
+  --terrain-ponds-tint: #152a2f;
+  --terrain-springs: #48c9b8;
+  --terrain-springs-tint: #122d29;
+  --terrain-waterfalls: #62c4f2;
+  --terrain-waterfalls-tint: #142c3b;
+  --terrain-peaks: #e3955a;
+  --terrain-peaks-tint: #322015;
+  --terrain-forests: #5ec789;
+  --terrain-forests-tint: #152d20;
+  --terrain-beaches: #e0b46a;
+  --terrain-beaches-tint: #302615;
+
+  /* 3D Lambertian Hypsometric Relief Palette (Night Slate) */
+  --relief-paper: #0e1713;
+  --relief-valley: #0b1410;
+  --relief-foothill: #12211a;
+  --relief-upland: #192920;
+  --relief-ridge: #242b21;
+  --relief-contour-minor: rgba(102, 168, 138, 0.17);
+  --relief-contour-major: rgba(227, 149, 90, 0.38);
+  --relief-grid: rgba(84, 189, 156, 0.08);
+  --relief-crosshair: rgba(84, 189, 156, 0.24);
+  --relief-hydro: rgba(94, 180, 227, 0.24);
+  --relief-coverage: #54bd9c;
+  --relief-radius: #5eb4e3;
+  --relief-origin: #f08076;
+}

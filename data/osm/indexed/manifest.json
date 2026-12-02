@@ -1,0 +1,37 @@
+{
+  "source_url": "https://download.geofabrik.de/asia/india/northern-zone-latest.osm.pbf",
+  "source_file": "kalka_morni_smart.osm.pbf",
+  "source_timestamp": "2026-10-25T21:21:21Z",
+  "source_md5": "f6d73f3002b34caac468ff5b2f4a2ff6",
+  "source_sha256": "24f528166a678f878b56c85f0209f0cf6a5ba8c78e1d86a36e1d71d2e955f281",
+  "extraction_strategy": "smart",
+  "extraction_bbox": {
+    "min_lon": 76.5,
+    "min_lat": 30.5,
+    "max_lon": 77.25,
+    "max_lat": 31.05
+  },
+  "database_path": "data/osm/indexed/kalka_morni_nature.db",
+  "database_size_bytes": 4308992,
+  "total_records": 1280,
+  "records_by_category": {
+    "hills_peaks": 37,
+    "forests": 661,
+    "waterfalls": 2,
+    "beaches": 1,
+    "streams": 209,
+    "rivers": 58,
+    "lakes": 224,
+    "ponds": 88
+  },
+  "records_by_osm_type": {
+    "node": 16,
+    "way": 1234,
+    "relation": 30
+  },
+  "ingestion_timestamp": "2026-10-26T18:58:23.908176+00:00",
+  "duration_seconds": 5.041,
+  "peak_memory_mb": 1.64,
+  "attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+  "license": "Open Database License (ODbL) 1.0"
+}

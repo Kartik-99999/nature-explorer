@@ -1,0 +1,231 @@
+{
+  "timestamp": "2026-12-02T14:02:06Z",
+  "latencies_by_location": {
+    "kalka_pinjore": [
+      {
+        "radius_km": 5.0,
+        "cold_latency_ms": 13.18,
+        "warm_min_ms": 10.41,
+        "warm_mean_ms": 10.94,
+        "warm_median_ms": 10.61,
+        "warm_p95_ms": 16.26,
+        "warm_max_ms": 16.26,
+        "candidates_found": 14,
+        "meets_20ms_target": true
+      },
+      {
+        "radius_km": 10.0,
+        "cold_latency_ms": 27.12,
+        "warm_min_ms": 14.98,
+        "warm_mean_ms": 15.42,
+        "warm_median_ms": 15.34,
+        "warm_p95_ms": 15.79,
+        "warm_max_ms": 15.79,
+        "candidates_found": 68,
+        "meets_20ms_target": true
+      },
+      {
+        "radius_km": 25.0,
+        "cold_latency_ms": 24.15,
+        "warm_min_ms": 22.67,
+        "warm_mean_ms": 23.76,
+        "warm_median_ms": 23.26,
+        "warm_p95_ms": 33.46,
+        "warm_max_ms": 33.46,
+        "candidates_found": 100,
+        "meets_20ms_target": false
+      },
+      {
+        "radius_km": 50.0,
+        "cold_latency_ms": 28.65,
+        "warm_min_ms": 26.32,
+        "warm_mean_ms": 28.52,
+        "warm_median_ms": 27.36,
+        "warm_p95_ms": 39.22,
+        "warm_max_ms": 39.22,
+        "candidates_found": 100,
+        "meets_20ms_target": false
+      }
+    ],
+    "morni_hills": [
+      {
+        "radius_km": 5.0,
+        "cold_latency_ms": 7.92,
+        "warm_min_ms": 7.37,
+        "warm_mean_ms": 7.54,
+        "warm_median_ms": 7.52,
+        "warm_p95_ms": 7.79,
+        "warm_max_ms": 7.79,
+        "candidates_found": 14,
+        "meets_20ms_target": true
+      },
+      {
+        "radius_km": 10.0,
+        "cold_latency_ms": 2.79,
+        "warm_min_ms": 2.45,
+        "warm_mean_ms": 2.54,
+        "warm_median_ms": 2.54,
+        "warm_p95_ms": 2.75,
+        "warm_max_ms": 2.75,
+        "candidates_found": 30,
+        "meets_20ms_target": true
+      },
+      {
+        "radius_km": 25.0,
+        "cold_latency_ms": 17.2,
+        "warm_min_ms": 16.34,
+        "warm_mean_ms": 17.68,
+        "warm_median_ms": 17.03,
+        "warm_p95_ms": 28.21,
+        "warm_max_ms": 28.21,
+        "candidates_found": 100,
+        "meets_20ms_target": true
+      },
+      {
+        "radius_km": 50.0,
+        "cold_latency_ms": 24.32,
+        "warm_min_ms": 22.17,
+        "warm_mean_ms": 23.48,
+        "warm_median_ms": 22.7,
+        "warm_p95_ms": 34.81,
+        "warm_max_ms": 34.81,
+        "candidates_found": 100,
+        "meets_20ms_target": false
+      }
+    ],
+    "chandigarh_sukhna": [
+      {
+        "radius_km": 5.0,
+        "cold_latency_ms": 4.55,
+        "warm_min_ms": 4.23,
+        "warm_mean_ms": 4.26,
+        "warm_median_ms": 4.25,
+        "warm_p95_ms": 4.38,
+        "warm_max_ms": 4.38,
+        "candidates_found": 50,
+        "meets_20ms_target": true
+      },
+      {
+        "radius_km": 10.0,
+        "cold_latency_ms": 12.11,
+        "warm_min_ms": 11.79,
+        "warm_mean_ms": 12.73,
+        "warm_median_ms": 12.16,
+        "warm_p95_ms": 23.44,
+        "warm_max_ms": 23.44,
+        "candidates_found": 100,
+        "meets_20ms_target": true
+      },
+      {
+        "radius_km": 25.0,
+        "cold_latency_ms": 22.6,
+        "warm_min_ms": 22.04,
+        "warm_mean_ms": 23.37,
+        "warm_median_ms": 22.71,
+        "warm_p95_ms": 34.15,
+        "warm_max_ms": 34.15,
+        "candidates_found": 100,
+        "meets_20ms_target": false
+      },
+      {
+        "radius_km": 50.0,
+        "cold_latency_ms": 26.95,
+        "warm_min_ms": 27.04,
+        "warm_mean_ms": 28.85,
+        "warm_median_ms": 27.67,
+        "warm_p95_ms": 39.5,
+        "warm_max_ms": 39.5,
+        "candidates_found": 100,
+        "meets_20ms_target": false
+      }
+    ],
+    "kasauli_ridge": [
+      {
+        "radius_km": 5.0,
+        "cold_latency_ms": 12.33,
+        "warm_min_ms": 11.61,
+        "warm_mean_ms": 11.74,
+        "warm_median_ms": 11.72,
+        "warm_p95_ms": 11.97,
+        "warm_max_ms": 11.97,
+        "candidates_found": 8,
+        "meets_20ms_target": true
+      },
+      {
+        "radius_km": 10.0,
+        "cold_latency_ms": 13.66,
+        "warm_min_ms": 13.55,
+        "warm_mean_ms": 14.32,
+        "warm_median_ms": 13.71,
+        "warm_p95_ms": 25.3,
+        "warm_max_ms": 25.3,
+        "candidates_found": 32,
+        "meets_20ms_target": true
+      },
+      {
+        "radius_km": 25.0,
+        "cold_latency_ms": 24.96,
+        "warm_min_ms": 25.17,
+        "warm_mean_ms": 26.23,
+        "warm_median_ms": 25.43,
+        "warm_p95_ms": 35.84,
+        "warm_max_ms": 35.84,
+        "candidates_found": 100,
+        "meets_20ms_target": false
+      },
+      {
+        "radius_km": 50.0,
+        "cold_latency_ms": 27.07,
+        "warm_min_ms": 25.9,
+        "warm_mean_ms": 26.95,
+        "warm_median_ms": 26.18,
+        "warm_p95_ms": 37.86,
+        "warm_max_ms": 37.86,
+        "candidates_found": 100,
+        "meets_20ms_target": false
+      }
+    ]
+  },
+  "architecture_comparison": {
+    "offline_sqlite": {
+      "name": "Regional OSM PBF (SQLite Index)",
+      "mean_latency_ms": 15.42,
+      "reliability_pct": 100.0,
+      "external_network_dependencies": false,
+      "cost_per_query": 0.0
+    },
+    "mocked_in_memory": {
+      "name": "Mocked Overpass (NATURE-FAST Cache/Fixture)",
+      "mean_latency_ms": 3.2,
+      "reliability_pct": 100.0,
+      "external_network_dependencies": false,
+      "cost_per_query": 0.0
+    },
+    "live_overpass_observed": {
+      "name": "Live Public Overpass API (Trial Observation)",
+      "mean_latency_ms": 1200.0,
+      "reliability_pct": 0.0,
+      "external_network_dependencies": true,
+      "cost_per_query": 0.0
+    }
+  },
+  "completeness_comparison": {
+    "location": "(30.835, 76.935)",
+    "radius_km": 15.0,
+    "mock_fixture_total_elements": 8,
+    "offline_pipeline_candidates_found": 196,
+    "offline_pipeline_candidates_returned": 196,
+    "offline_category_distribution": {
+      "forests": 41,
+      "hills_peaks": 29,
+      "streams": 36,
+      "rivers": 18,
+      "ponds": 28,
+      "lakes": 42,
+      "waterfalls": 1,
+      "beaches": 1
+    },
+    "named_features_count": 19,
+    "unnamed_features_count": 177
+  }
+}

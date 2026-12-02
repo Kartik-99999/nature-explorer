@@ -1,0 +1,6 @@
+# Nature Explorer - Dependencies (Milestones 1 & 2)
+requests>=2.31.0
+pytest>=7.0.0
+streamlit>=1.30.0
+folium>=0.15.0
+streamlit-folium>=0.18.0

@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nature Explorer: Cartographic Field Atlas</title>
+    <meta
+      name="description"
+      content="Explore verified OpenStreetMap rivers, lakes, forests, springs, and peaks across North India foothills with honest spatial bounds and elevation provenance."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23145343'/%3E%3Cpath d='M5 23 L13 10 L19 18 L23 13 L27 23 Z' fill='%23F4F8F5'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-workspace">Skip to discovery workspace</a>
+
+    <div class="atlas-shell" data-mobile-view="list" data-dossier-collapsed="false" data-viewport-mode="2d">
+      <!-- Floating Top Architectural Command Dock -->
+      <header class="command-header">
+        <div class="command-bar">
+          <a class="brand-lockup" href="/" aria-label="Nature Explorer Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m4 19 6-10 4.5 6.5L18 11l3 8H4Z" />
+                <circle cx="17.5" cy="6.5" r="2" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <h1 class="brand-title">Nature Explorer</h1>
+              <span class="brand-edition">Cartographic Field Atlas</span>
+            </span>
+          </a>
+
+          <form id="search-form" class="search-omnibox" role="search" aria-label="Discover natural features">
+            <div class="omnibox-segment omnibox-preset">
+              <span class="field-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              <label for="preset-select" class="sr-only">North India region preset</label>
+              <select id="preset-select" class="preset-select">
+                <option value="">Custom Location</option>
+                <option value="30.7425, 76.8183">Chandigarh (Sukhna Lake Basin)</option>
+                <option value="30.8350, 76.9350">Kalka, Haryana (Gateway to Hills)</option>
+                <option value="30.7000, 77.0800">Morni Hills, Panchkula</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+            </div>
+
+            <span class="omnibox-divider" aria-hidden="true"></span>
+
+            <div class="omnibox-segment omnibox-location">
+              <span class="field-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              </span>
+              <label for="location-input" class="sr-only">Location name or latitude and longitude</label>
+              <input
+                id="location-input"
+                class="location-input"
+                type="text"
+                value="30.7425, 76.8183"
+                placeholder="City, landmark, or lat, lon"
+                autocomplete="off"
+                required
+              />
+            </div>
+
+            <span class="omnibox-divider" aria-hidden="true"></span>
+
+            <div class="omnibox-segment omnibox-radius">
+              <label for="radius-select" class="sr-only">Search radius in kilometres</label>
+              <select id="radius-select" class="radius-select">
+                <option value="5">5 km</option>
+                <option value="10" selected>10 km</option>
+                <option value="15">15 km</option>
+                <option value="25">25 km</option>
+                <option value="50">50 km</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+            </div>
+
+            <button id="search-submit-btn" type="submit" class="btn-primary">
+              <span class="btn-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                </svg>
+              </span>
+              <span class="btn-label">Explore Terrain</span>
+            </button>
+          </form>
+
+          <div class="header-actions">
+            <span id="backend-status-pill" class="backend-pill" data-routing-mode="live_default">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="pill-text">Live Overpass</span>
+            </span>
+            <button
+              id="toggle-controls-btn"
+              type="button"
+              class="btn-secondary"
+              aria-expanded="false"
+              aria-controls="controls-drawer"
+            >
+              <span class="btn-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <line x1="21" x2="14" y1="4" y2="4" />
+                  <line x1="10" x2="3" y1="4" y2="4" />
+                  <line x1="21" x2="12" y1="12" y2="12" />
+                  <line x1="8" x2="3" y1="12" y2="12" />
+                  <line x1="21" x2="16" y1="20" y2="20" />
+                  <line x1="12" x2="3" y1="20" y2="20" />
+                  <line x1="14" x2="14" y1="2" y2="6" />
+                  <line x1="8" x2="8" y1="10" y2="14" />
+                  <line x1="16" x2="16" y1="18" y2="22" />
+                </svg>
+              </span>
+              <span class="btn-label">Filters</span>
+              <span id="controls-override-badge" class="tab-count" hidden>0</span>
+            </button>
+            <button id="toggle-theme-btn" type="button" class="btn-secondary" aria-pressed="false">
+              <span class="btn-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+              </span>
+              <span class="btn-label">Night Slate</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="controls-drawer" class="controls-drawer" role="region" aria-labelledby="toggle-controls-btn" hidden>
+          <div>
+            <h2 class="control-section-title">Terrain Categories</h2>
+            <div id="terrain-chips" class="terrain-chips-grid">
+              <button type="button" class="terrain-chip" data-terrain-id="lakes" aria-pressed="true">Lakes &amp; Reservoirs</button>
+              <button type="button" class="terrain-chip" data-terrain-id="rivers" aria-pressed="true">Rivers</button>
+              <button type="button" class="terrain-chip" data-terrain-id="forests" aria-pressed="true">Forests &amp; Woodlands</button>
+              <button type="button" class="terrain-chip" data-terrain-id="hills_peaks" aria-pressed="true">Hills &amp; Peaks</button>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="control-section-title">Ranking Mode &amp; Result Controls</h2>
+            <div class="toggle-stack">
+              <div class="segmented-group" role="group" aria-label="Ranking mode">
+                <button type="button" class="segmented-btn" data-ranking-mode="closest" aria-pressed="true">Closest First</button>
+                <button type="button" class="segmented-btn" data-ranking-mode="recommended" aria-pressed="false">Recommended</button>
+              </div>
+              <div class="limit-control-row">
+                <label for="limit-select" class="limit-control-label">Max Primary Results</label>
+                <div class="select-wrap">
+                  <select id="limit-select" class="limit-select">
+                    <option value="25">25</option>
+                    <option value="50" selected>50</option>
+                    <option value="100">100</option>
+                    <option value="200">200</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <label class="switch-row">
+                <input id="flag-diversity" type="checkbox" />
+                <span>
+                  <span class="switch-label">Presentation Diversity</span>
+                  <span class="switch-help">Caps repeated contiguous river/forest segments while keeping deferred items inspectable.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="control-section-title">Optional Capabilities</h2>
+            <div class="toggle-stack">
+              <label class="switch-row">
+                <input id="flag-hybrid" type="checkbox" />
+                <span>
+                  <span class="switch-label">Regional Offline Acceleration (Hybrid)</span>
+                  <span class="switch-help">Routes queries inside the Kalka–Morni–Chandigarh extract to local SQLite; automatically falls back to live Overpass outside bounds or if index is unavailable.</span>
+                </span>
+              </label>
+              <label class="switch-row">
+                <input id="flag-topography" type="checkbox" />
+                <span>
+                  <span class="switch-label">Topographic Elevation &amp; Viewpoint Badges</span>
+                  <span class="switch-help">Displays OSM elevation units, Local Elevation Rank (not saddle-col prominence), viewpoint evidence, and mountain safety advisories.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="mobile-view-bar" aria-label="Mobile workspace view toggle">
+        <div class="segmented-group" role="group" aria-label="Switch list or map">
+          <button type="button" class="segmented-btn" data-mobile-tab="list" aria-pressed="true">Feature Dossier</button>
+          <button type="button" class="segmented-btn" data-mobile-tab="map" aria-pressed="false">Relief Map</button>
+        </div>
+      </div>
+
+      <main id="main-workspace" class="workspace-split">
+        <!-- Full-Bleed Map Canvas Stage -->
+        <section class="map-pane" aria-label="Cartographic map and summit elevation profile">
+          <div class="map-canvas-host" data-viewport-mode="2d">
+            <div id="atlas-map" role="region" aria-label="Interactive nature discovery map"></div>
+
+            <div id="atlas-relief-3d" class="atlas-relief-stage" role="region" aria-label="Interactive 3D topographic relief terrain" hidden>
+              <div id="relief-pointer-controls" class="relief-zoom-stack" role="group" aria-label="3D view zoom and orbit controls">
+                <button id="relief-zoom-in-btn" type="button" class="relief-control-btn" aria-label="Zoom in 3D terrain" title="Zoom in (+)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg>
+                </button>
+                <button id="relief-zoom-out-btn" type="button" class="relief-control-btn" aria-label="Zoom out 3D terrain" title="Zoom out (-)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M5 12h14" />
+                  </svg>
+                </button>
+                <button id="relief-rotate-left-btn" type="button" class="relief-control-btn" aria-label="Rotate terrain 30 degrees counter-clockwise" title="Rotate left">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                    <path d="M3 3v5h5" />
+                  </svg>
+                </button>
+                <button id="relief-rotate-right-btn" type="button" class="relief-control-btn" aria-label="Rotate terrain 30 degrees clockwise" title="Rotate right">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M21 12a9 9 0 1 1-3-6.7L21 8" />
+                    <path d="M21 3v5h-5" />
+                  </svg>
+                </button>
+              </div>
+              <div id="relief-3d-status" class="sr-only" aria-live="polite"></div>
+            </div>
+
+            <!-- Reopen Dossier Floating Handle when Collapsed on Desktop -->
+            <button
+              id="reopen-dossier-btn"
+              type="button"
+              class="dossier-reopen-pill"
+              aria-label="Open feature dossier panel"
+              hidden
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+              <span id="reopen-dossier-label">Field Dossier</span>
+            </button>
+
+            <div class="map-hud-top" aria-label="Map layers, 3D relief controls, and coverage overlay">
+              <div class="hud-primary-row">
+                <div class="map-layer-pills" role="group" aria-label="Viewport projection mode">
+                  <button id="viewport-mode-2d-btn" type="button" class="segmented-btn" data-viewport-mode="2d" aria-pressed="true">2D Atlas</button>
+                  <button id="viewport-mode-3d-btn" type="button" class="segmented-btn" data-viewport-mode="3d" aria-pressed="false">3D Relief</button>
+                </div>
+
+                <div id="hud-2d-basemaps" class="map-layer-pills" role="group" aria-label="Cartographic basemap selection">
+                  <span class="hud-layers-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                      <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+                      <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+                      <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+                    </svg>
+                  </span>
+                  <button type="button" class="segmented-btn" data-basemap="offline-grid" aria-pressed="true">Shaded Relief</button>
+                  <button type="button" class="segmented-btn" data-basemap="opentopo" aria-pressed="false">Topo Contours</button>
+                  <button type="button" class="segmented-btn" data-basemap="osm-standard" aria-pressed="false">OSM Standard</button>
+                </div>
+
+                <button
+                  id="toggle-coverage-btn"
+                  type="button"
+                  class="hud-coverage-btn"
+                  aria-pressed="true"
+                >
+                  Coverage Bounds
+                </button>
+              </div>
+
+              <div id="hud-camera-strip" class="hud-camera-strip" aria-label="3D terrain camera controls" hidden>
+                <div class="segmented-group" role="group" aria-label="3D camera angle presets">
+                  <button type="button" class="segmented-btn" data-camera-preset="overview" aria-pressed="true">Overview</button>
+                  <button type="button" class="segmented-btn" data-camera-preset="oblique" aria-pressed="false">Oblique</button>
+                  <button type="button" class="segmented-btn" data-camera-preset="zenith" aria-pressed="false">Overhead</button>
+                </div>
+                <div class="segmented-group" role="group" aria-labelledby="relief-exag-label">
+                  <span id="relief-exag-label" class="hud-strip-label">Relief</span>
+                  <button type="button" class="segmented-btn mono-value" data-relief-exag="1" aria-pressed="false">1×</button>
+                  <button type="button" class="segmented-btn mono-value" data-relief-exag="1.5" aria-pressed="true">1.5×</button>
+                  <button type="button" class="segmented-btn mono-value" data-relief-exag="2.5" aria-pressed="false">2.5×</button>
+                </div>
+                <button id="camera-reset-btn" type="button" class="segmented-btn">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                    <path d="M3 3v5h5" />
+                  </svg>
+                  <span>Reset</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="map-hud-telemetry" aria-label="Map coordinates and compass bearing">
+              <svg class="compass-rose-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.45" />
+                <polygon points="12,3.5 14.4,12 12,10.2 9.6,12" fill="currentColor" />
+                <polygon points="12,20.5 14.4,12 12,13.8 9.6,12" fill="currentColor" fill-opacity="0.32" />
+              </svg>
+              <span class="telemetry-north">N</span>
+              <span id="map-telemetry-readout" class="telemetry-coords mono-value">30.7425°N · 76.8183°E · Z11</span>
+            </div>
+
+            <div id="elevation-dock" class="elevation-dock" aria-label="Summit elevation comparison" hidden></div>
+          </div>
+        </section>
+
+        <!-- Detached Floating Field Dossier Overlay (Desktop) / Primary List (Mobile) -->
+        <aside class="ledger-pane" aria-label="Discovered places and evidence ledger">
+          <div id="ledger-summary" class="ledger-summary-strip">
+            <div class="dossier-masthead-row">
+              <div class="dossier-title-wrap">
+                <h2 class="summary-headline">Shivalik &amp; Global Field Survey</h2>
+                <div class="summary-stats">
+                  <span class="summary-stat-pill">Mode <strong class="mono-value">Closest</strong></span>
+                  <span class="summary-stat-pill">Default <strong class="mono-value">Overpass</strong></span>
+                </div>
+              </div>
+              <button
+                id="collapse-dossier-btn"
+                type="button"
+                class="dossier-collapse-btn"
+                title="Hide dossier to inspect panoramic relief map"
+                aria-label="Hide dossier panel"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+            </div>
+            <div class="routing-notice" data-tone="neutral">
+              Select a region or dispatch below to inspect verified OpenStreetMap features, access evidence, and exact spatial bounds.
+            </div>
+          </div>
+
+          <div class="ledger-tabs" role="tablist" aria-label="Result buckets">
+            <button type="button" role="tab" class="ledger-tab" data-tab="eligible" aria-selected="true">
+              Eligible <span class="tab-count">0</span>
+            </button>
+            <button type="button" role="tab" class="ledger-tab" data-tab="deferred" aria-selected="false">
+              Deferred <span class="tab-count">0</span>
+            </button>
+            <button type="button" role="tab" class="ledger-tab" data-tab="quarantined" aria-selected="false">
+              Quarantined <span class="tab-count">0</span>
+            </button>
+            <button type="button" role="tab" class="ledger-tab" data-tab="uncertain" aria-selected="false">
+              Uncertain <span class="tab-count">0</span>
+            </button>
+            <button type="button" role="tab" class="ledger-tab" data-tab="funnel" aria-selected="false">
+              Funnel
+            </button>
+          </div>
+
+          <div id="ledger-sort-bar" class="ledger-sort-bar">
+            <label for="sort-select">Order displayed items by</label>
+            <div class="select-wrap">
+              <select id="sort-select" class="sort-select">
+                <option value="mode">Active Mode Default</option>
+                <option value="distance">Nearest Distance</option>
+                <option value="name">Name (A to Z)</option>
+                <option value="category">Terrain Category</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <div id="ledger-scroll" class="ledger-scroll">
+            <div class="empty-state-box">
+              <p class="hero-kicker">Precision Wilderness Cartography</p>
+              <h3 class="hero-editorial-title">
+                Trace rivers, ridgelines &amp; forest compartments without fabricated trails.
+              </h3>
+              <p class="hero-copy">
+                Every candidate is accounted across confirmed bounds, uncertain perimeter probes, and quarantined hazards.
+              </p>
+
+              <div class="dispatch-section">
+                <h4 class="dispatch-heading">Shivalik &amp; Foothill Expedition Dispatches</h4>
+                <div class="dispatch-list">
+                  <button
+                    type="button"
+                    class="dispatch-row"
+                    data-quick-launch="30.7425, 76.8183"
+                    data-quick-radius="10"
+                  >
+                    <span class="dispatch-spark" aria-hidden="true">
+                      <svg width="56" height="28" viewBox="0 0 56 28" fill="none">
+                        <path d="M2 24 C12 22 18 14 28 16 C38 18 44 10 54 14 L54 27 L2 27 Z" fill="currentColor" fill-opacity="0.14"/>
+                        <path d="M2 24 C12 22 18 14 28 16 C38 18 44 10 54 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <span class="dispatch-main">
+                      <span class="dispatch-title">Chandigarh · Sukhna Lake Basin</span>
+                      <span class="dispatch-sub">Piedmont wetlands, wildlife reserve &amp; seasonal choes</span>
+                      <span class="dispatch-coords mono-value">30.7425°N · 76.8183°E · 10 km</span>
+                    </span>
+                    <span class="dispatch-action" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" />
+                      </svg>
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="dispatch-row"
+                    data-quick-launch="30.8350, 76.9350"
+                    data-quick-radius="15"
+                  >
+                    <span class="dispatch-spark" aria-hidden="true">
+                      <svg width="56" height="28" viewBox="0 0 56 28" fill="none">
+                        <path d="M2 24 C10 21 18 12 26 11 C36 10 42 5 54 4 L54 27 L2 27 Z" fill="currentColor" fill-opacity="0.14"/>
+                        <path d="M2 24 C10 21 18 12 26 11 C36 10 42 5 54 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <span class="dispatch-main">
+                      <span class="dispatch-title">Kalka · Shivalik Foothill Gateway</span>
+                      <span class="dispatch-sub">Ghaggar–Kaushalya river confluences &amp; lower ridges</span>
+                      <span class="dispatch-coords mono-value">30.8350°N · 76.9350°E · 15 km</span>
+                    </span>
+                    <span class="dispatch-action" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" />
+                      </svg>
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="dispatch-row"
+                    data-quick-launch="30.7000, 77.0800"
+                    data-quick-radius="15"
+                  >
+                    <span class="dispatch-spark" aria-hidden="true">
+                      <svg width="56" height="28" viewBox="0 0 56 28" fill="none">
+                        <path d="M2 20 C11 8 20 5 29 12 C39 19 45 7 54 6 L54 27 L2 27 Z" fill="currentColor" fill-opacity="0.14"/>
+                        <path d="M2 20 C11 8 20 5 29 12 C39 19 45 7 54 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <span class="dispatch-main">
+                      <span class="dispatch-title">Morni Hills · Tikkar Taal Ridge</span>
+                      <span class="dispatch-sub">Haryana foothill lakes, sal forest compartments &amp; peaks</span>
+                      <span class="dispatch-coords mono-value">30.7000°N · 77.0800°E · 15 km</span>
+                    </span>
+                    <span class="dispatch-action" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 7h10v10" />
+                        <path d="M7 17 17 7" />
+                      </svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

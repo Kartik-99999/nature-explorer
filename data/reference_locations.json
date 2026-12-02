@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_purpose": "test_reference_points",
+  "disclaimer": "These reference locations are test anchor points for validating address resolution, geocoding consistency, map centering, and radius calculations. They are institutions, NOT natural features, and must never be treated as ground-truth natural features or evidence of public access to nearby natural features.",
+  "capacity": {
+    "target_capacity": 10,
+    "current_count": 6,
+    "remaining_capacity": 4
+  },
+  "locations": [
+    {
+      "id": "ref-001",
+      "name": "FTR HQ BSF Jammu, Paloura Camp",
+      "category": "institution",
+      "is_natural_feature": false,
+      "published_address": "Paloura Camp, Jammu, J&K 181124",
+      "city_area": "Jammu, Jammu & Kashmir",
+      "postal_code": "181124",
+      "source_url": "https://bsf.gov.in",
+      "verification_timestamp": "2026-10-25T00:11:06+05:30",
+      "verification_status": "address_verified",
+      "coordinates": null,
+      "coordinate_source": null,
+      "coordinate_status": "unresolved",
+      "notes": "Frontier Headquarters, Border Security Force (BSF) Jammu at Paloura Camp; official address verified from published MHA/BSF directory. Exact institutional coordinates unresolved in OSM Nominatim."
+    },
+    {
+      "id": "ref-002",
+      "name": "Dass & Brown World School",
+      "category": "institution",
+      "is_natural_feature": false,
+      "published_address": "Basti Sunwan, Hussainiwala Border Road, Ferozepur, Punjab",
+      "city_area": "Ferozepur, Punjab",
+      "postal_code": "152001",
+      "source_url": "https://dbsworldschool.in",
+      "verification_timestamp": "2026-10-25T00:11:06+05:30",
+      "verification_status": "address_verified",
+      "coordinates": null,
+      "coordinate_source": null,
+      "coordinate_status": "unresolved",
+      "notes": "Senior secondary school under DCM Group; official address verified from school website. Exact institutional coordinates unresolved in OSM Nominatim."
+    },
+    {
+      "id": "ref-003",
+      "name": "Delhi Public School, Ferozepur",
+      "category": "institution",
+      "is_natural_feature": false,
+      "published_address": "Nurpur Sethan, Faridkot Road, Ferozepur, Punjab",
+      "city_area": "Ferozepur, Punjab",
+      "postal_code": "152004",
+      "source_url": "https://dpsferozepur.com",
+      "verification_timestamp": "2026-10-25T00:11:06+05:30",
+      "verification_status": "address_verified",
+      "coordinates": null,
+      "coordinate_source": null,
+      "coordinate_status": "unresolved",
+      "notes": "Senior secondary school under DPS Society; official address verified from school portal. Exact institutional coordinates unresolved in OSM Nominatim."
+    },
+    {
+      "id": "ref-004",
+      "name": "Shaheed Bhagat Singh State University",
+      "category": "institution",
+      "is_natural_feature": false,
+      "published_address": "NH-05, Moga Road, Ferozepur, Punjab 152004",
+      "city_area": "Ferozepur, Punjab",
+      "postal_code": "152004",
+      "source_url": "https://sbssu.ac.in",
+      "verification_timestamp": "2026-10-25T00:11:06+05:30",
+      "verification_status": "address_verified",
+      "coordinates": null,
+      "coordinate_source": null,
+      "coordinate_status": "unresolved",
+      "notes": "State technical university campus; official address verified from university portal. Exact institutional coordinates unresolved in OSM Nominatim."
+    },
+    {
+      "id": "ref-005",
+      "name": "Chandigarh University",
+      "category": "institution",
+      "is_natural_feature": false,
+      "published_address": "NH-05, Ludhiana–Chandigarh Highway, Gharuan, Mohali, Punjab",
+      "city_area": "Mohali, Punjab",
+      "postal_code": "140413",
+      "source_url": "https://www.cuchd.in",
+      "verification_timestamp": "2026-10-25T00:11:06+05:30",
+      "verification_status": "geocoded_verified",
+      "coordinates": {
+        "latitude": 30.7686,
+        "longitude": 76.5750
+      },
+      "coordinate_source": "nominatim_osm",
+      "coordinate_status": "geocoded",
+      "geocoded_label": "Chandigarh University, Ludhiana - Chandigarh Highway, Gharuan, Kharar Tahsil, Mohali, Punjab, 140413, India",
+      "notes": "Coordinates successfully resolved via project Nominatim geocoding service. Address verified from university portal."
+    },
+    {
+      "id": "ref-006",
+      "name": "The NorthCap University",
+      "category": "institution",
+      "is_natural_feature": false,
+      "published_address": "HUDA, Sector 23-A, Gurugram, Haryana 122017",
+      "city_area": "Gurugram, Haryana",
+      "postal_code": "122017",
+      "source_url": "https://www.ncuindia.edu",
+      "verification_timestamp": "2026-10-25T00:11:06+05:30",
+      "verification_status": "geocoded_verified",
+      "coordinates": {
+        "latitude": 28.5042,
+        "longitude": 77.0490
+      },
+      "coordinate_source": "nominatim_osm",
+      "coordinate_status": "geocoded",
+      "geocoded_label": "The Northcap University, Major Sushil Aima Marg, Sector 23A, Gurugram, Haryana, 122017, India",
+      "notes": "Coordinates successfully resolved via project Nominatim geocoding service. Address verified from university portal."
+    }
+  ]
+}

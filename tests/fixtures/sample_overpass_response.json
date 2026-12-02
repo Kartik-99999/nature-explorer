@@ -1,0 +1,120 @@
+{
+  "_metadata": {
+    "fixture_type": "synthetic",
+    "description": "Representative sanitized Overpass API test fixture for North India geographic discovery",
+    "target_region": "Chandigarh and Shivalik Foothills",
+    "includes": [
+      "Named river way with center",
+      "Unnamed natural woodland node",
+      "Tagged lake way with center",
+      "Mountain peak node with explicit public access",
+      "Waterfall node with private access tag",
+      "Forest relation with multipolygon center",
+      "Malformed element with missing coordinates",
+      "Malformed element with non-dict structure",
+      "Duplicate element identical to Sukhna Lake for deduplication testing"
+    ]
+  },
+  "version": 0.6,
+  "generator": "Overpass API (NatureExplorer Synthetic Mock)",
+  "osm3s": {
+    "timestamp_osm_base": "2026-10-24T12:00:00Z"
+  },
+  "elements": [
+    {
+      "type": "way",
+      "id": 10101,
+      "center": {
+        "lat": 30.7180,
+        "lon": 76.8400
+      },
+      "tags": {
+        "waterway": "river",
+        "name": "Ghaggar River",
+        "name:en": "Ghaggar River"
+      }
+    },
+    {
+      "type": "node",
+      "id": 20202,
+      "lat": 30.7420,
+      "lon": 76.8150,
+      "tags": {
+        "natural": "wood"
+      }
+    },
+    {
+      "type": "way",
+      "id": 30303,
+      "center": {
+        "lat": 30.7425,
+        "lon": 76.8183
+      },
+      "tags": {
+        "natural": "water",
+        "water": "lake",
+        "name": "Sukhna Lake",
+        "access": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 40404,
+      "lat": 30.8250,
+      "lon": 76.9500,
+      "tags": {
+        "natural": "peak",
+        "name": "Karoh Peak",
+        "ele": "1467",
+        "foot": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 50505,
+      "lat": 30.7900,
+      "lon": 76.9200,
+      "tags": {
+        "waterway": "waterfall",
+        "name": "Hidden Falls",
+        "access": "private"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 60606,
+      "center": {
+        "lat": 30.7600,
+        "lon": 76.8000
+      },
+      "tags": {
+        "landuse": "forest",
+        "name": "Sukhna Wildlife Sanctuary Reserve",
+        "type": "multipolygon"
+      }
+    },
+    {
+      "type": "way",
+      "id": 70707,
+      "tags": {
+        "natural": "water",
+        "water": "pond",
+        "name": "Broken Pond No Coords"
+      }
+    },
+    {
+      "type": "way",
+      "id": 30303,
+      "center": {
+        "lat": 30.7425,
+        "lon": 76.8183
+      },
+      "tags": {
+        "natural": "water",
+        "water": "lake",
+        "name": "Sukhna Lake",
+        "access": "yes"
+      }
+    }
+  ]
+}

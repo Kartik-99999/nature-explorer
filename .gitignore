@@ -1,0 +1,25 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments & secrets
+.venv/
+venv/
+.env
+.env.local
+
+# Frontend dependencies & logs
+frontend/node_modules/
+npm-debug.log*
+
+# macOS metadata
+.DS_Store
+
+# Large regional OSM extracts & release archives
+data/osm/sources/
+data/osm/extracts/*.osm.pbf
+dist/*.tar.gz
